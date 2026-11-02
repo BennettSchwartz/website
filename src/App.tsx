@@ -2,7 +2,6 @@ import { useEffect } from 'react';
 import { AsciiGrid } from './components/AsciiGrid';
 import { Hero } from './components/Hero';
 import { Projects } from './components/Projects';
-import { TechStack } from './components/TechStack';
 import { Experience } from './components/Experience';
 import { About } from './components/About';
 import { Interests } from './components/Interests';
@@ -113,7 +112,6 @@ export default function App({ path = typeof window === 'undefined' ? '/' : windo
           <main id="main-content" tabIndex={-1}>
             <Hero />
             <Projects />
-            <TechStack />
             <Experience />
             <About />
             <Interests />

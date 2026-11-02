@@ -41,7 +41,6 @@ export function Projects() {
     <section className="scene scene-work" id="work">
       <div className="scene-work-inner">
         <header className="section-header">
-          <span className="kicker"><TextReveal>01 / Work</TextReveal></span>
           <TextReveal as="h2" className="section-title">Selected projects</TextReveal>
           <p className="section-sub reveal-up delay-2" data-reveal>Research and engineering across software and human mobility.</p>
         </header>

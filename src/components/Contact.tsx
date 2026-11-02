@@ -14,7 +14,6 @@ export function Contact() {
     <section className="scene scene-contact" id="contact">
       <div className="scene-contact-inner">
         <header className="section-header">
-          <span className="kicker"><TextReveal>06 / Contact</TextReveal></span>
           <TextReveal as="h2" className="section-title">Let&apos;s work together</TextReveal>
           <p className="section-sub reveal-up delay-2" data-reveal>Open to collaboration on infrastructure, AI, and the spaces between.</p>
         </header>

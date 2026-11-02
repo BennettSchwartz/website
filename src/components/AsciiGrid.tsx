@@ -36,6 +36,12 @@ export function AsciiGrid() {
     let mouseX = -9999;
     let mouseY = -9999;
     let rafId = 0;
+    const colorScheme = window.matchMedia('(prefers-color-scheme: dark)');
+    let gridInk = getComputedStyle(document.documentElement).getPropertyValue('--grid-ink').trim();
+
+    function onColorSchemeChange() {
+      gridInk = getComputedStyle(document.documentElement).getPropertyValue('--grid-ink').trim();
+    }
 
     function resize() {
       viewportW = window.innerWidth;
@@ -102,7 +108,7 @@ export function AsciiGrid() {
         const targetAlpha = baseAlpha + mouseAlpha + flickerBoost;
         c.currentAlpha += (targetAlpha - c.currentAlpha) * 0.18;
 
-        ctx!.fillStyle = 'rgba(12,12,10,' + c.currentAlpha.toFixed(3) + ')';
+        ctx!.fillStyle = 'rgba(' + gridInk + ',' + c.currentAlpha.toFixed(3) + ')';
         ctx!.fillText(c.char, c.x, c.y);
       }
 
@@ -122,6 +128,7 @@ export function AsciiGrid() {
     window.addEventListener('mousemove', onMouseMove);
     window.addEventListener('mouseleave', onMouseLeave);
     window.addEventListener('resize', resize);
+    colorScheme.addEventListener('change', onColorSchemeChange);
 
     resize();
     rafId = requestAnimationFrame(draw);
@@ -131,6 +138,7 @@ export function AsciiGrid() {
       window.removeEventListener('mousemove', onMouseMove);
       window.removeEventListener('mouseleave', onMouseLeave);
       window.removeEventListener('resize', resize);
+      colorScheme.removeEventListener('change', onColorSchemeChange);
     };
   }, []);
 

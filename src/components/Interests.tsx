@@ -12,7 +12,6 @@ export function Interests() {
     <section className="scene scene-interests" id="interests">
       <div className="scene-interests-inner">
         <header className="section-header">
-          <span className="kicker"><TextReveal>05 / Interests</TextReveal></span>
           <TextReveal as="h2" className="section-title">Beyond the keyboard</TextReveal>
           <p className="section-sub reveal-up delay-2" data-reveal>Interests that shape the work and everyday life.</p>
         </header>

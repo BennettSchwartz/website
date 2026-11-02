@@ -38,8 +38,7 @@ export function Experience() {
     <section className="scene scene-experience" id="experience">
       <div className="scene-experience-inner">
         <header className="section-header">
-          <span className="kicker"><TextReveal>03 / Experience</TextReveal></span>
-          <TextReveal as="h2" className="section-title">Currently</TextReveal>
+          <TextReveal as="h2" className="section-title">Experience</TextReveal>
           <p className="section-sub reveal-up delay-2" data-reveal>Current projects and leadership roles.</p>
         </header>
 

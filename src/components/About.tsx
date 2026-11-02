@@ -6,7 +6,6 @@ export function About() {
     <section className="scene scene-about" id="about">
       <div className="scene-about-inner">
         <header className="section-header">
-          <span className="kicker"><TextReveal>04 / About</TextReveal></span>
           <TextReveal as="h2" className="section-title">About me</TextReveal>
           <p className="section-sub reveal-up delay-2" data-reveal>Who I am, and how I got here.</p>
         </header>
