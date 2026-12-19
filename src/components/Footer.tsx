@@ -1,24 +1,24 @@
-export function Footer({ backTo = '#hero' }: { backTo?: string }) {
+import { GitHubIcon, LinkedInIcon, SubstackIcon, XIcon } from './SocialIcons';
+import { ArrowIcon } from './ArrowIcon';
+
+const socials = [
+  { name: 'GitHub', href: 'https://github.com/BennettSchwartz', Icon: GitHubIcon },
+  { name: 'X', href: 'https://x.com/BennettSchwartz', Icon: XIcon },
+  { name: 'LinkedIn', href: 'https://www.linkedin.com/in/gustycube/', Icon: LinkedInIcon },
+  { name: 'Substack', href: 'https://gustycube.substack.com', Icon: SubstackIcon },
+];
+
+export function Footer() {
   return (
-    <footer className="footer">
-      <div className="footer-inner">
-        <span className="footer-brand">Bennett Schwartz</span>
-        <span className="footer-tagline">
-          <span>aka GustyCube</span>
-          <span className="sep" aria-hidden="true">/</span>
-          <span><span className="flag">🇺🇸</span> United States</span>
-        </span>
-
-        <a className="footer-back-top" href={backTo}>
-          Back to top <span className="arrow">↑</span>
-        </a>
-
-        <p className="footer-meta">
-          © 2026 Bennett Schwartz<span className="sep" aria-hidden="true">/</span>Always building, always learning
-        </p>
-
-        <span className="footer-mark">MMXXVI</span>
-      </div>
+    <footer id="contact">
+      <nav aria-label="Social links">
+        {socials.map(({ name, href, Icon }) => (
+          <a key={name} aria-label={name} title={name} href={href} target="_blank" rel="noopener noreferrer">
+            <Icon />
+          </a>
+        ))}
+      </nav>
+      <a className="email" href="mailto:gc@gustycube.xyz">gc@gustycube.xyz <ArrowIcon /></a>
     </footer>
   );
 }

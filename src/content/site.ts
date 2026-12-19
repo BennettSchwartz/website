@@ -1,8 +1,8 @@
 import { detailPages } from './pages';
 
 export const siteUrl = 'https://gustycube.com';
-export const contentUpdated = '2026-10-12';
-export const siteTitle = 'Bennett Schwartz - Student, Developer & Founder';
+export const contentUpdated = '2026-12-19';
+export const siteTitle = 'Bennett Schwartz - Student, Software Developer, Political Advocate & Founder';
 export const siteDescription = 'Bennett Schwartz (GustyCube), a high honor roll sophomore at Morristown Beard School. Projects, competition results, and interests in technology and civil liberties.';
 
 export function normalizePath(path: string) {
@@ -19,7 +19,7 @@ const person = {
   url: siteUrl,
   image: `${siteUrl}/bennett-schwartz.png`,
   description: siteDescription,
-  jobTitle: ['Student', 'Software Developer', 'Founder'],
+  jobTitle: ['Student', 'Software Developer', 'Political Advocate', 'Founder'],
   knowsAbout: ['Computer science', 'Mathematics', 'Latin', 'Constitutional law', 'Civil liberties'],
   affiliation: { '@type': 'EducationalOrganization', name: 'Morristown Beard School' },
   sameAs: [

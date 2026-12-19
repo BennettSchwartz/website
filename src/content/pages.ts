@@ -3,13 +3,27 @@ export interface DetailPage {
   title: string;
   description: string;
   sections: Array<{
+    id?: string;
     heading?: string;
+    href?: string;
     paragraphs?: string[];
     links?: Array<{ label: string; href: string }>;
   }>;
 }
 
-export const detailPages: DetailPage[] = [
+const projectPages: DetailPage[] = [
+  {
+    path: '/projects/gustyhost',
+    title: 'GustyHost',
+    description: 'Cloud servers designed to keep customer workloads private from the hosting provider.',
+    sections: [
+      {
+        paragraphs: [
+          'I founded GustyHost to give customers control over who can read the contents of their cloud servers. Customers keep the keys on their own devices. The system is designed to prevent even GustyHost from reading the data inside their machines.',
+        ],
+      },
+    ],
+  },
   {
     path: '/projects/veridity',
     title: 'Veridity',
@@ -33,18 +47,65 @@ export const detailPages: DetailPage[] = [
       },
     ],
   },
+];
+
+export const detailPages: DetailPage[] = [
   {
-    path: '/projects/gusty-laboratories',
-    title: 'Gusty Laboratories',
-    description: 'Powered exoskeletons and personal flight systems, with the goal of extending human mobility on the ground and in the air.',
+    path: '/about',
+    title: 'About me',
+    description: 'I’m Bennett Schwartz, also known as GustyCube. I’m a software developer, political advocate, entrepreneur, and researcher based in the United States.',
     sections: [
       {
         paragraphs: [
-          'Founded by Bennett Schwartz, Gusty Laboratories is focused on wearable systems intended to assist walking and strength, alongside personal flight.',
+          'I’m a high honor roll sophomore at Morristown Beard School. I began programming at age five out of curiosity about how things work. That curiosity has stayed with me as I’ve explored full-stack development, systems engineering, networking, and AI tooling. I’m particularly interested in infrastructure software and scalable systems, from the algorithms behind them to the applications people use.',
+        ],
+      },
+      {
+        id: 'experience',
+        heading: 'Experience',
+        paragraphs: [
+          'I founded GustyHost to build cloud hosting where customers keep their own keys. I also founded Veridity, an open-source platform for tracing connections between public records and their sources.',
+          'My software projects include Membrane, an open-source tool that lets AI agents remember context across runs and use it to refine their behavior.',
+          'At Morristown Beard School, I’m helping establish the Open Innovation Design Studio, a club where students can pursue their own projects. I advise on software and technology, and we plan to offer peer STEM tutoring.',
+          'I’m open to collaborating on infrastructure software and AI tools.',
+        ],
+        links: [
+          { label: 'GustyHost', href: '/projects/gustyhost' },
+          { label: 'Veridity', href: '/projects/veridity' },
+          { label: 'Membrane on GitHub', href: 'https://github.com/BennettSchwartz/membrane' },
+        ],
+      },
+      {
+        id: 'interests',
+        heading: 'Beyond the keyboard',
+        paragraphs: [
+          'Computer science and mathematics are central interests, but I enjoy learning well beyond them. At school, I study Latin and participate in debate. Outside the classroom, I explore constitutional law and civil liberties, especially press freedom and the limits of government power.',
+          'I’m also drawn to physics, biology, and cognitive science, and to the questions philosophy and ethics raise about technology’s place in society. I’m interested in the ethics of free markets and business practices. Democratic values matter to me, and I care about how the tools we build affect people’s freedom and ability to understand the world. Those questions are part of what keeps me interested in both research and building software.',
+          'Outside of that, I enjoy gaming, music, and reading. My reading ranges across subjects, with science fiction and fantasy alongside nonfiction about my interests. I like having room to follow a new question, pick up something unfamiliar, or simply get absorbed in a good story.',
         ],
       },
     ],
   },
+  {
+    path: '/projects',
+    title: 'Projects',
+    description: 'My work on AI memory, private cloud hosting, and public records research.',
+    sections: [
+      {
+        heading: 'Membrane',
+        href: 'https://github.com/BennettSchwartz/membrane',
+        paragraphs: [
+          'Open-source memory for AI agents. Membrane lets agents save context across runs, recall it by meaning, and refine their behavior over time.',
+        ],
+      },
+      ...projectPages.map((project) => ({
+        heading: project.title,
+        href: project.path,
+        paragraphs: [project.description],
+      })),
+    ],
+  },
+  ...projectPages,
   {
     path: '/competitions',
     title: 'Competitions & recognition',

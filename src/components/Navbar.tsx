@@ -1,37 +1,43 @@
-import { GitHubIcon, XIcon, GlobeIcon, LinkedInIcon } from './SocialIcons';
+import { Moon, Sun } from 'lucide-react';
 import { ArrowIcon } from './ArrowIcon';
 
-export function Navbar({ home = true }: { home?: boolean }) {
-  const anchor = (id: string) => `${home ? '' : '/'}#${id}`;
+const links = [
+  { label: 'About', href: '/about' },
+  { label: 'Experience', href: '/about#experience' },
+  { label: 'Writing', href: '/writing' },
+  { label: 'Research', href: 'https://research.gustycube.com', external: true },
+];
+
+function toggleTheme() {
+  const root = document.documentElement;
+  const current = root.dataset.theme ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'day');
+  root.dataset.theme = current === 'night' ? 'day' : 'night';
+  try {
+    localStorage.setItem('theme', root.dataset.theme);
+  } catch {
+    // The switch still works when storage is disabled.
+  }
+}
+
+export function Navbar({ path }: { path: string }) {
   return (
-    <div className="top">
-      <a className="mark" href={home ? '#hero' : '/'}>Bennett Schwartz</a>
-      <nav className="nav-desktop" aria-label="Primary">
-        <a href={anchor('work')}>Work</a>
-        <a href="/writing">Writing</a>
-        <a href="https://research.gustycube.com" target="_blank" rel="noopener noreferrer">Research</a>
-        <a href={anchor('about')}>About</a>
-        <span className="nav-divider" aria-hidden="true" />
-        <div className="nav-socials">
-          <a href="https://github.com/BennettSchwartz" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
-            <GitHubIcon />
+    <header className="top">
+      <a className="mark" href="/">
+        <img src="/avatar-pixel.png" alt="" width="48" height="48" />
+        GustyCube
+      </a>
+      <nav aria-label="Primary">
+        {links.map(({ label, href, external }) => (
+          <a key={href} href={href} aria-current={path === href ? 'page' : undefined}
+            target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}>
+            {label}{external && <ArrowIcon />}
           </a>
-          <a href="https://x.com/BennettSchwartz" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)" title="X (Twitter)">
-            <XIcon />
-          </a>
-          <a href="https://gustycube.substack.com" target="_blank" rel="noopener noreferrer" aria-label="Substack — Writing" title="Substack — Writing">
-            <GlobeIcon />
-          </a>
-          <a href="https://www.linkedin.com/in/gustycube/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
-            <LinkedInIcon />
-          </a>
-        </div>
-        <a href={anchor('contact')} className="contact-cta">Contact</a>
+        ))}
       </nav>
-      <nav className="nav-mobile" aria-label="Primary">
-        <a className="menu-link" href="https://research.gustycube.com" target="_blank" rel="noopener noreferrer">Research</a>
-        <a className="menu-link" href={anchor('contact')}>Contact <ArrowIcon /></a>
-      </nav>
-    </div>
+      <button className="theme-toggle" type="button" onClick={toggleTheme}>
+        <span className="when-night"><Sun aria-hidden="true" /><span className="sr-only">Switch to light mode</span></span>
+        <span className="when-day"><Moon aria-hidden="true" /><span className="sr-only">Switch to dark mode</span></span>
+      </button>
+    </header>
   );
 }

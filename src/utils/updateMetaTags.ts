@@ -68,7 +68,7 @@ export const DEFAULT_META_TAGS: MetaTagsConfig = {
   title: siteTitle,
   twitterTitle: siteTitle,
   description: siteDescription,
-  keywords: 'Bennett Schwartz, GustyCube, Bennett Schwartz developer, Bennett H. Schwartz, Gusty Laboratories, powered exoskeletons, personal flight systems, human mobility, Membrane, Veridity, ontology platform, public information research, software researcher, AI developer, distributed systems, infrastructure software',
+  keywords: 'Bennett Schwartz, GustyCube, Bennett Schwartz developer, Bennett H. Schwartz, GustyHost, private cloud hosting, confidential computing, Membrane, Veridity, ontology platform, public information research, software researcher, AI developer, distributed systems, infrastructure software',
   ogUrl: 'https://gustycube.com/',
 };
 

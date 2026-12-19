@@ -19,6 +19,12 @@ export default {
       return Response.redirect(url.toString(), 301);
     }
 
+    // Preserve the existing redirect on gustycube.com.
+    if (url.pathname === "/projects/gusty-laboratories" || url.pathname === "/projects/gusty-laboratories/") {
+      url.pathname = "/projects/gustyhost";
+      return Response.redirect(url.toString(), 301);
+    }
+
     const response = await env.ASSETS.fetch(request);
     const contentType = response.headers.get("content-type") ?? "";
 

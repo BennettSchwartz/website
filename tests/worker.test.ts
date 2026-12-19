@@ -23,6 +23,15 @@ describe("website Worker", () => {
     expect(fetch).not.toHaveBeenCalled();
   });
 
+  test("preserves the live GustyHost redirect and query string", async () => {
+    const fetch = mock(async () => new Response("unused"));
+    const request = new Request("https://gustycube.com/projects/gusty-laboratories?source=profile");
+    const response = await worker.fetch(request, { ASSETS: { fetch } });
+    expect(response.status).toBe(301);
+    expect(response.headers.get("Location")).toBe("https://gustycube.com/projects/gustyhost?source=profile");
+    expect(fetch).not.toHaveBeenCalled();
+  });
+
   test.each(["/", "/competitions", "/projects/veridity"])(
     "adds sitemap discovery to successful HTML at %s and preserves response data",
     async (path) => {

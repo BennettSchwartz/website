@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     
     <!-- Primary Meta Tags -->
-    <title>Bennett Schwartz - Student, Developer &amp; Founder</title>
-    <meta name="title" content="Bennett Schwartz - Student, Developer &amp; Founder" />
+    <title>Bennett Schwartz - Student, Software Developer, Political Advocate &amp; Founder</title>
+    <meta name="title" content="Bennett Schwartz - Student, Software Developer, Political Advocate &amp; Founder" />
     <meta name="description" content="Bennett Schwartz (GustyCube), a high honor roll sophomore at Morristown Beard School. Projects, competition results, and interests in technology and civil liberties." />
-    <meta name="keywords" content="Bennett Schwartz, GustyCube, Bennett Schwartz developer, Bennett H. Schwartz, Gusty Laboratories, powered exoskeletons, personal flight systems, human mobility, Membrane, Veridity, ontology platform, public information research, software researcher, AI developer, distributed systems, infrastructure software" />
+    <meta name="keywords" content="Bennett Schwartz, GustyCube, Bennett Schwartz developer, Bennett H. Schwartz, GustyHost, private cloud hosting, confidential computing, Membrane, Veridity, ontology platform, public information research, software researcher, AI developer, distributed systems, infrastructure software" />
     <meta name="author" content="Bennett Schwartz" />
     <meta name="robots" content="index, follow" />
     <meta name="language" content="English" />
@@ -17,28 +17,43 @@
     <!-- Open Graph / Facebook Meta Tags -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://gustycube.com/" />
-    <meta property="og:title" content="Bennett Schwartz - Student, Developer &amp; Founder" />
+    <meta property="og:title" content="Bennett Schwartz - Student, Software Developer, Political Advocate &amp; Founder" />
     <meta property="og:description" content="Bennett Schwartz (GustyCube), a high honor roll sophomore at Morristown Beard School. Projects, competition results, and interests in technology and civil liberties." />
-    <meta property="og:image" content="https://gustycube.com/og-image.jpg" />
+    <meta property="og:image" content="https://gustycube.com/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Bennett Schwartz (GustyCube) - Software Developer Portfolio" />
+    <meta property="og:image:alt" content="Bennett Schwartz, aka GustyCube, student and founder who builds software, over a dot-matrix mountain valley at night" />
+    <meta property="og:video" content="https://gustycube.com/og-video.mp4" />
+    <meta property="og:video:secure_url" content="https://gustycube.com/og-video.mp4" />
+    <meta property="og:video:type" content="video/mp4" />
+    <meta property="og:video:width" content="1200" />
+    <meta property="og:video:height" content="630" />
     <meta property="og:site_name" content="Bennett Schwartz" />
     <meta property="og:locale" content="en_US" />
 
     <!-- Twitter Card Meta Tags -->
     <meta property="twitter:card" content="summary_large_image" />
     <meta property="twitter:url" content="https://gustycube.com/" />
-    <meta property="twitter:title" content="Bennett Schwartz - Student, Developer &amp; Founder" />
+    <meta property="twitter:title" content="Bennett Schwartz - Student, Software Developer, Political Advocate &amp; Founder" />
     <meta property="twitter:description" content="Bennett Schwartz (GustyCube), a high honor roll sophomore at Morristown Beard School. Projects, competition results, and interests in technology and civil liberties." />
-    <meta property="twitter:image" content="https://gustycube.com/og-image.jpg" />
-    <meta property="twitter:image:alt" content="Bennett Schwartz (GustyCube) Portfolio" />
+    <meta property="twitter:image" content="https://gustycube.com/og-image.png" />
+    <meta property="twitter:image:alt" content="Bennett Schwartz, aka GustyCube, student and founder who builds software, over a dot-matrix mountain valley at night" />
+    <meta property="twitter:player:stream" content="https://gustycube.com/og-video.mp4" />
+    <meta property="twitter:player:stream:content_type" content="video/mp4" />
     <meta property="twitter:creator" content="@BennettSchwartz" />
     
     <!-- Additional Meta Tags -->
-    <meta name="theme-color" content="#e8e9ec" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#16171a" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#eef2f7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#05060f" media="(prefers-color-scheme: dark)" />
     <meta name="color-scheme" content="light dark" />
+    <script>
+      try {
+        const theme = localStorage.getItem('theme');
+        if (theme === 'day' || theme === 'light') document.documentElement.dataset.theme = 'day';
+        if (theme === 'night' || theme === 'dark') document.documentElement.dataset.theme = 'night';
+      } catch {}
+    </script>
     <meta name="format-detection" content="telephone=no" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     
@@ -52,16 +67,9 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     
-    <!-- Preconnect to External Domains -->
-    <link rel="preconnect" href="https://api.fontshare.com" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@200,300,400,500,600,700&display=swap" />
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500&family=TASA+Orbiter:wght@500&display=swap" rel="stylesheet" />
+    <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin />
 
-    <!-- Lenis smooth scroll -->
-    <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js" defer></script>
-    
     <!-- PAGE_SCHEMA -->
   </head>
 
