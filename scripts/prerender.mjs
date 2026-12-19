@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -9,7 +10,15 @@ const templatePath = path.join(buildDir, "index.html");
 const serverDir = path.join(buildDir, "server");
 const serverEntryPath = await findServerEntry(serverDir);
 const { render, sitePaths, siteUrl, contentUpdated, detailPages } = await import(pathToFileURL(serverEntryPath).href);
-const template = await readFile(templatePath, "utf8");
+let template = await readFile(templatePath, "utf8");
+
+// Give link preview caches a fresh URL whenever the artwork changes.
+for (const name of ['og-image.png', 'og-video.mp4']) {
+  const asset = await readFile(path.join(buildDir, name));
+  const version = createHash('sha256').update(asset).digest('hex').slice(0, 12);
+  const url = `${siteUrl}/${name}`;
+  template = template.replaceAll(url, `${url}?v=${version}`);
+}
 
 const routes = [...sitePaths, '/404'].map((url) => ({
   url,

@@ -215,8 +215,8 @@ footer nav svg { width: 1.25em; height: 1.25em; }
 }
 .scene::before, .scene canvas, .sky { position: absolute; inset: 0; width: 100%; height: 100%; }
 .sky { z-index: -1; }
-/* The illustration supplies the ASCII texture. Its luminance controls how
-   much of the snow, forest, water and reflected light shows through. */
+/* Store the texture in the alpha channel. Some versions of Safari treat
+   a luminance mask as fully opaque and show just the gradients. */
 .scene::before {
   content: '';
   --orb: light-dark(#ffb81f, #fffdf0);
@@ -231,7 +231,8 @@ footer nav svg { width: 1.25em; height: 1.25em; }
     radial-gradient(ellipse 12% 29% at 71% 92%, light-dark(#ffef9d, #d5efff) 10%, var(--glint) 39%, transparent),
     linear-gradient(176deg, var(--snow) 37%, var(--ridge) 46%, var(--horizon) 56%,
       var(--forest) 70% 72%, var(--water) 79%, light-dark(#1e6fd4, #4beced));
-  mask: url('/alpine.webp') center / 100% 100% no-repeat luminance;
+  -webkit-mask: url('/alpine-mask.webp') center / 100% 100% no-repeat;
+  mask: url('/alpine-mask.webp') center / 100% 100% no-repeat;
 }
 .scene canvas { color: light-dark(white, #dfe3ff); }
 
@@ -297,20 +298,25 @@ footer nav svg { width: 1.25em; height: 1.25em; }
   .top { font-size: clamp(.72rem, 2vw, .875rem); }
   #work { margin-block: 3svh; }
   #work a { min-height: 40px; font-size: 1rem; }
-  .landscape::after { --edge: max(18.5rem, var(--work-width)); }
+  .landscape::after { --edge: max(min(18.5rem, 46vw), var(--work-width)); }
 }
-@media (max-height: 450px) and (orientation: landscape) {
+@media (orientation: landscape) and ((max-height: 450px) or (max-width: 33em)) {
   .site { --inset: 1.6svh; --control: 30px; }
   .top, footer { font-size: clamp(.72rem, 1.7vw, .88rem); }
   .mark img { width: 28px; }
   .top nav { gap: 2vw; }
   .home main { padding-top: 2svh; }
-  #work { margin-block: 2svh; }
+  #work { margin-block: min(5px, 2svh); }
   #work a { font-size: .88rem; min-height: 35px; padding-block: .33em; }
   .scene { top: 3%; height: 97%; }
 }
+@media (orientation: landscape) and (max-width: 33em) {
+  .site { --gutter: 3vw; }
+  .top, .top nav { gap: 1.5vw; }
+  .scene { height: min(97%, 74vw); }
+}
 
-@media (max-width: 760px) and (min-height: 621px), (orientation: portrait), (max-width: 33em) {
+@media (orientation: portrait), (max-width: 760px) and (min-height: 621px), (max-width: 29em) {
   .site { --gutter: clamp(16px, 5vw, 42px); --inset: clamp(10px, 1.6svh, 22px); }
   .top { justify-content: space-between; gap: .55rem min(.55rem, 2vw); }
   .top nav { order: 1; width: 100%; justify-content: space-between; gap: 0 .55em; font-size: clamp(.72rem, 3.3vw, 1rem); }
@@ -322,15 +328,27 @@ footer nav svg { width: 1.25em; height: 1.25em; }
     padding-top: clamp(12px, 2.6svh, 36px);
   }
   .intro h1 { font-size: clamp(min(2.75rem, 21vw), min(15.5vw, 7.8svh), 6.5rem); line-height: .9; }
-  .intro p { font-size: clamp(.84rem, 3.9vw, 1.25rem); }
+  .intro p { font-size: clamp(.84rem, 3.9vw, 1.25rem); text-wrap: wrap; }
+  .intro p span { display: block; }
   .artwork {
     position: relative;
-    flex: 1 0 clamp(112px, 23svh, 240px);
+    flex: 1 0 max(70px, 13svh);
     margin-inline: calc(-1 * var(--gutter));
   }
-  .landscape { mask-image: linear-gradient(transparent, black 9% 84%, transparent); }
-  .landscape::after { display: none; }
-  .playback { bottom: 4%; }
+  /* Extend the sky behind the intro and the lake beneath the links. */
+  .landscape { inset: max(-32vw, -24svh) 0 -8svh; max-height: 124vw; }
+  .scene {
+    /* Anchor the moon (81% across the illustration) near the right edge. */
+    transform: translateX(max(0px, 19% - 16vw));
+    mask-image: linear-gradient(to right, transparent, black 14%);
+  }
+  .landscape::after {
+    background:
+      linear-gradient(var(--bg), transparent 12% 82%, var(--bg)),
+      radial-gradient(ellipse 56vw 60% at 0 12%, var(--bg) 63%, transparent),
+      linear-gradient(12deg, var(--bg) 9%, transparent 28%);
+  }
+  .playback { bottom: 3%; }
   #work { width: 100%; margin-block: 1svh 2.5svh; }
   #work a { min-height: clamp(46px, 6.6svh, 68px); font-size: clamp(1rem, 4.1vw, 1.25rem); gap: min(1em, 4vw); }
   .section-icon { width: 1.45em; height: 1.45em; }
@@ -339,6 +357,14 @@ footer nav svg { width: 1.25em; height: 1.25em; }
   footer nav svg { height: 1.4em; width: 1.4em; }
   .email::before { display: none; }
   .detail-heading { margin-top: 2rem; }
+}
+
+/* When the role text fills the width, give the flag its own space below. */
+@container (max-width: 17rem) {
+  .intro p span { display: inline; }
+  .artwork { flex-basis: 50vw; }
+  .landscape { top: 0; }
+  .landscape::after { background: linear-gradient(var(--bg), transparent 12% 76%, var(--bg)); }
 }
 
 /* Leave room for the link text when visitors enlarge their fonts. */

@@ -12,7 +12,10 @@ export function Home() {
     <main id="main-content" tabIndex={-1}>
       <div className="intro">
         <h1>Bennett<br />Schwartz</h1>
-        <p>Student, software developer, political advocate, and founder</p>
+        <p>
+          <span>Student,</span> <span>software developer,</span>{' '}
+          <span>political advocate,</span> <span>and founder</span>
+        </p>
       </div>
       <Landscape />
       <nav id="work" aria-label="Work and advocacy">

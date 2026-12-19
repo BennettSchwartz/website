@@ -134,8 +134,8 @@ function Sky() {
           <use href="#cloud" transform="translate(1340 270) scale(.58 .56)" opacity=".85" />
         </g>
         <g className="when-night" fill="url(#aurora)">
-          <path d="M272 275C538 440 678 47 891 162S1187 0 1585 102V0H272Z" opacity=".65" />
-          <path d="M320 288C581 415 711 94 905 195S1274 19 1585 177V0H320Z" opacity=".55" />
+          <path d="M0 192Q139 192 272 275C538 440 678 47 891 162S1187 0 1585 102V0H0Z" opacity=".65" />
+          <path d="M0 204Q173 216 320 288C581 415 711 94 905 195S1274 19 1585 177V0H0Z" opacity=".55" />
           <path d="M890 267C1196 287 1190 93 1585 143V88C1242 8 1172 247 890 267Z" opacity=".48" />
         </g>
         <circle cx="1284" cy="188" r="277" fill="url(#halo)" />

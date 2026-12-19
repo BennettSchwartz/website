@@ -72,6 +72,26 @@ describe("website Worker", () => {
     expect(await response.text()).toBe("User-agent: *\nAllow: /\n");
   });
 
+  test.each([
+    ["bytes=0-1", 206, "bytes 0-1/10", "01"],
+    ["bytes=7-", 206, "bytes 7-9/10", "789"],
+    ["bytes=-2", 206, "bytes 8-9/10", "89"],
+    ["bytes=8-99", 206, "bytes 8-9/10", "89"],
+    ["bytes=10-", 416, "bytes */10", ""],
+    ["bytes=0-1,4-5", 200, null, "0123456789"],
+  ] as const)("serves the social video for %s", async (range, status, contentRange, body) => {
+    const request = new Request("https://gustycube.com/og-video.mp4?v=123", { headers: { Range: range } });
+    const asset = new Response("0123456789", {
+      headers: { "Content-Type": "video/mp4", "Content-Length": "10" },
+    });
+    const response = await worker.fetch(request, { ASSETS: { fetch: async () => asset } });
+    expect(response.status).toBe(status);
+    expect(response.headers.get("Accept-Ranges")).toBe("bytes");
+    expect(response.headers.get("Content-Range")).toBe(contentRange);
+    expect(response.headers.get("Content-Length")).toBe(String(body.length));
+    expect(await response.text()).toBe(body);
+  });
+
   test.each([301, 404, 500])("preserves unsuccessful HTML status %s unchanged", async (status) => {
     const asset = new Response("<h1>Original response</h1>", {
       status,

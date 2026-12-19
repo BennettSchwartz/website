@@ -25,10 +25,12 @@ describe('prerendered website (run the build first)', () => {
         expect(tags).toContain(`property="${prefix}:url" content="${siteUrl}${path}"`);
         expect(tags).toContain(`property="${prefix}:title" content="${title}"`);
         expect(tags).toContain(`property="${prefix}:description" content="${description}"`);
-        expect(tags).toContain(`property="${prefix}:image" content="${siteUrl}/og-image.png"`);
+        expect(tags).toContain(`property="${prefix}:image" content="${siteUrl}/og-image.png?v=`);
+        expect(tags).toContain(`property="${prefix}:image:alt" content="Bennett Schwartz (GustyCube), student, software developer, political advocate, and founder`);
       }
-      expect(html).toContain(`property="og:video" content="${siteUrl}/og-video.mp4"`);
-      expect(html).toContain(`property="twitter:player:stream" content="${siteUrl}/og-video.mp4"`);
+      for (const tag of ['og:video', 'og:video:secure_url', 'twitter:player:stream']) {
+        expect(html).toContain(`property="${tag}" content="${siteUrl}/og-video.mp4?v=`);
+      }
       expect(html.match(/<main\b/g)).toHaveLength(1);
       expect(html).toContain('href="#main-content">Skip to content</a>');
       expect(html).toMatch(/<main\b[^>]*id="main-content" tabindex="-1"/i);
@@ -50,14 +52,24 @@ describe('prerendered website (run the build first)', () => {
     });
   }
 
-  test('the build ships the social preview image and video', () => {
-    expect(existsSync(resolve(build, 'og-image.png'))).toBe(true);
+  test('the alpine mask carries transparency for browsers that use alpha masking', () => {
+    const mask = readFileSync(resolve(build, 'alpine-mask.webp'));
+    const chunk = mask.toString('ascii', 12, 16);
+    // WebP stores the alpha flag in the lossless or extended header.
+    expect(['VP8L', 'VP8X']).toContain(chunk);
+    expect(mask[chunk === 'VP8L' ? 24 : 20] & 0x10).toBeTruthy();
+  });
+
+  test('the social preview matches the declared 1200 by 630 dimensions', () => {
+    const image = readFileSync(resolve(build, 'og-image.png'));
+    expect(image.readUInt32BE(16)).toBe(1200);
+    expect(image.readUInt32BE(20)).toBe(630);
     expect(existsSync(resolve(build, 'og-video.mp4'))).toBe(true);
   });
 
   test('the homepage and profile metadata list political advocacy after software development', () => {
     const html = readPage('/');
-    expect(html).toContain('Student, software developer, political advocate, and founder');
+    expect(html.replace(/<\/?span>/g, '')).toContain('Student, software developer, political advocate, and founder');
     const schema = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)![1]);
     const profile = schema['@graph'].find((entity: { '@type': string }) => entity['@type'] === 'Person');
     expect(profile.jobTitle).toEqual(['Student', 'Software Developer', 'Political Advocate', 'Founder']);
